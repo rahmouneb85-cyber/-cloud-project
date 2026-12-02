@@ -1,0 +1,14 @@
+{# expects `a` (Announcement) #}
+<article class="card announcement-card{% if a.is_pinned %} is-pinned{% endif %}">
+  <div class="card-meta">
+    <span class="badge badge-{{ a.category|lower|replace(' ', '-') }}">{{ a.category }}</span>
+    {% if a.is_pinned %}<span class="pin" title="Pinned">&#9733; Pinned</span>{% endif %}
+    <time datetime="{{ a.published_at.date().isoformat() }}">{{ a.published_at|fmt_date }}</time>
+  </div>
+  <h3><a href="{{ url_for('public.announcement_detail', announcement_id=a.id) }}">{{ a.title }}</a></h3>
+  <p>{{ a.excerpt }}</p>
+  <div class="card-foot">
+    {% if a.department %}<span class="dept-tag">{{ a.department.name }}</span>{% else %}<span class="dept-tag">University-wide</span>{% endif %}
+    <a class="read-more" href="{{ url_for('public.announcement_detail', announcement_id=a.id) }}">Read more &rarr;</a>
+  </div>
+</article>
