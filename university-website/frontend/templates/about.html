@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}About - {{ university.name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <p class="eyebrow">About us</p><h1>About {{ university.name }}</h1>
+  <p class="lead">Founded in {{ university.founded }}, Northbridge University combines rigorous teaching with research that serves society.</p>
+</div></section>
+<section class="section"><div class="container grid grid-2 about-grid">
+  <div class="prose">
+    <h2>Who we are</h2>
+    <p>{{ university.name }} is a public research university serving more than {{ university.stats.students }} students from {{ university.stats.countries }} countries. Our campus brings together six departments, modern laboratories and an active student community.</p>
+    <p>This is a fictional institution created as a demonstration project for a Cloud Computing course. All names, figures and events are invented.</p>
+  </div>
+  <div class="card mission-card">
+    <h2>Our mission</h2>
+    <p>To educate responsible, creative graduates and to advance knowledge through open, collaborative research that benefits our region and the world.</p>
+  </div>
+</div></section>
+<section class="section section-tint"><div class="container">
+  <div class="section-head"><h2>Our values</h2></div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Excellence</h3><p>High standards in teaching, research and service to the community.</p></div>
+    <div class="card"><h3>Integrity</h3><p>Transparent decisions and honest scholarship at every level.</p></div>
+    <div class="card"><h3>Inclusion</h3><p>A welcoming campus where every student can succeed.</p></div>
+  </div>
+</div></section>
+{% endblock %}

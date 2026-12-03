@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Announcements - {{ university.name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <p class="eyebrow">News &amp; notices</p><h1>Announcements</h1>
+  <p class="lead">Official information for students and staff.</p>
+</div></section>
+<section class="section"><div class="container">
+  <nav class="filters" aria-label="Filter by category">
+    <a class="chip{% if not active_category %} active{% endif %}" href="{{ url_for('public.announcements') }}">All</a>
+    {% for c in categories %}
+    <a class="chip{% if c == active_category %} active{% endif %}" href="{{ url_for('public.announcements', category=c) }}">{{ c }}</a>
+    {% endfor %}
+  </nav>
+  {% if pagination.items %}
+  <div class="grid grid-2">
+    {% for a in pagination.items %}{% include 'partials/announcement_card.html' %}{% endfor %}
+  </div>
+  {% include 'partials/pagination.html' %}
+  {% else %}<p class="empty">No announcements found.</p>{% endif %}
+</div></section>
+{% endblock %}

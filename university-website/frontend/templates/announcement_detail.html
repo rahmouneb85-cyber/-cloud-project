@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.title }} - {{ university.name }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow">
+  <a class="read-more" href="{{ url_for('public.announcements') }}">&larr; All announcements</a>
+  <article class="article">
+    <div class="card-meta">
+      <span class="badge badge-{{ item.category|lower|replace(' ', '-') }}">{{ item.category }}</span>
+      <time datetime="{{ item.published_at.date().isoformat() }}">{{ item.published_at|fmt_date }}</time>
+    </div>
+    <h1>{{ item.title }}</h1>
+    <p class="dept-tag">{{ item.department.name if item.department else 'University-wide' }}</p>
+    <div class="prose">{% for para in item.content.split('\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}</div>
+    {% if item.updated_at and item.updated_at.replace(microsecond=0) > item.published_at.replace(microsecond=0) %}
+    <p class="muted"><small>Last updated {{ item.updated_at|fmt_date }}</small></p>{% endif %}
+  </article>
+</div></section>
+{% endblock %}

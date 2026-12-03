@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% set editing = item is not none %}
+{% block title %}{{ 'Edit' if editing else 'New' }} announcement - {{ university.name }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow">
+  <a class="read-more" href="{{ url_for('admin.dashboard') }}">&larr; Back to dashboard</a>
+  <form class="card form" method="post" novalidate
+        action="{{ url_for('admin.edit_announcement', announcement_id=item.id) if editing else url_for('admin.create_announcement') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h1>{{ 'Edit announcement' if editing else 'New announcement' }}</h1>
+
+    <div class="field{% if errors.title %} has-error{% endif %}">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" maxlength="200" required value="{{ values.title or '' }}">
+      {% if errors.title %}<p class="error-text">{{ errors.title }}</p>{% endif %}
+    </div>
+
+    <div class="field-row">
+      <div class="field{% if errors.category %} has-error{% endif %}">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          {% for c in categories %}<option value="{{ c }}" {% if values.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+        {% if errors.category %}<p class="error-text">{{ errors.category }}</p>{% endif %}
+      </div>
+      <div class="field{% if errors.department_id %} has-error{% endif %}">
+        <label for="department_id">Department</label>
+        <select id="department_id" name="department_id">
+          <option value="">University-wide</option>
+          {% for d in departments %}<option value="{{ d.id }}" {% if values.department_id|string == d.id|string %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+        </select>
+        {% if errors.department_id %}<p class="error-text">{{ errors.department_id }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="field{% if errors.content %} has-error{% endif %}">
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="9" maxlength="5000" required>{{ values.content or '' }}</textarea>
+      {% if errors.content %}<p class="error-text">{{ errors.content }}</p>{% endif %}
+    </div>
+
+    <label class="check"><input type="checkbox" name="is_pinned" {% if values.is_pinned %}checked{% endif %}> Pin this announcement at the top</label>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">{{ 'Save changes' if editing else 'Publish announcement' }}</button>
+      <a class="btn btn-outline" href="{{ url_for('admin.dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</div></section>
+{% endblock %}

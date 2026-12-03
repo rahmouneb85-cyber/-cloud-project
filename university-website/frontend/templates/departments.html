@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Departments - {{ university.name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <p class="eyebrow">Academics</p><h1>Our departments</h1>
+  <p class="lead">Six departments covering science, engineering, business and the humanities.</p>
+</div></section>
+<section class="section"><div class="container">
+  {% if departments %}
+  <div class="grid grid-3">
+    {% for d in departments %}
+    <article class="card dept-card">
+      <div class="dept-icon" aria-hidden="true">{{ d.name[0] }}</div>
+      <h3>{{ d.name }}</h3>
+      <p>{{ d.description }}</p>
+      {% if d.head %}<p class="dept-head"><small>Head of department</small><strong>{{ d.head }}</strong></p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">No departments are available yet.</p>{% endif %}
+</div></section>
+{% endblock %}

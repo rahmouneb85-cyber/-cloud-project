@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Welcome to {{ university.name }}</p>
+      <h1>{{ university.tagline }}</h1>
+      <p class="lead">A community of scholars, innovators and curious minds. Discover our departments, follow official announcements and stay connected with campus life.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="{{ url_for('public.departments') }}">Explore departments</a>
+        <a class="btn btn-ghost" href="{{ url_for('public.announcements') }}">Latest announcements</a>
+      </div>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="hero-panel-card"><span>{{ counts.departments }}</span> departments</div>
+      <div class="hero-panel-card"><span>{{ counts.announcements }}</span> announcements</div>
+      <div class="hero-panel-card"><span>{{ university.founded }}</span> founded</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow eyebrow-dark">Stay informed</p><h2>Latest announcements</h2></div>
+      <a class="read-more" href="{{ url_for('public.announcements') }}">View all &rarr;</a>
+    </div>
+    {% if latest %}
+    <div class="grid grid-3">
+      {% for a in latest %}{% include 'partials/announcement_card.html' %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No announcements have been published yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow eyebrow-dark">Northbridge in numbers</p><h2>A university that keeps growing</h2></div></div>
+    <div class="grid grid-4 stats">
+      <div class="stat"><span class="stat-num">{{ university.stats.students }}</span><span class="stat-label">Students</span></div>
+      <div class="stat"><span class="stat-num">{{ university.stats.faculty }}</span><span class="stat-label">Faculty members</span></div>
+      <div class="stat"><span class="stat-num">{{ university.stats.programmes }}</span><span class="stat-label">Degree programmes</span></div>
+      <div class="stat"><span class="stat-num">{{ university.stats.countries }}</span><span class="stat-label">Nationalities on campus</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
