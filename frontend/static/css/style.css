@@ -208,3 +208,4 @@ input[type=text], input[type=password], select, textarea { border-radius: 4px; }
 .site-footer { margin-top: 0; }
 .site-footer .brand-text strong { color: #fff; font-size: 1.15rem; }
 .announcement-card.is-pinned { border-top: 1px solid #ddd; }
+.site-footer .logo-bg { fill: #fff; } .site-footer .logo-text { fill: #7393b3; }
