@@ -1,14 +1,14 @@
--- Sample content for the fictional Northbridge University.
+-- Sample content for the fictional Campus University.
 -- Idempotent: rows are only inserted when they do not already exist.
 -- Admin users are NOT seeded here (passwords must be hashed): use `flask create-admin`.
 
 INSERT INTO departments (name, description, head) VALUES
- ('Computer Science', 'Algorithms, software engineering, artificial intelligence, cybersecurity and cloud computing, taught in labs that mirror industry practice.', 'Prof. Elena Marchetti'),
- ('Electrical Engineering', 'Power systems, embedded electronics, telecommunications and control engineering with strong links to regional industry.', 'Prof. Daniel Okafor'),
- ('Business & Economics', 'Finance, management, entrepreneurship and applied economics, with a focus on sustainable and data-driven decision making.', 'Prof. Amira Haddad'),
- ('Life Sciences', 'Biology, biochemistry and biotechnology, combining modern laboratory training with field research.', 'Prof. Thomas Lindqvist'),
- ('Humanities & Languages', 'Literature, linguistics, history and modern languages that build critical thinking and intercultural skills.', 'Prof. Sofia Ramos'),
- ('Mathematics & Physics', 'Pure and applied mathematics, statistics and physics, from theory to computational modelling.', 'Prof. Hiroshi Tanaka')
+ ('Computer Science', 'Algorithms, software engineering, artificial intelligence, cybersecurity and cloud computing, taught in labs that mirror industry practice.', 'Prof. Bouchra Rahmoune'),
+ ('Electrical Engineering', 'Power systems, embedded electronics, telecommunications and control engineering with strong links to regional industry.', 'Prof. Anes Zeghlache'),
+ ('Business & Economics', 'Finance, management, entrepreneurship and applied economics, with a focus on sustainable and data-driven decision making.', 'Prof. Feriel Akroum'),
+ ('Life Sciences', 'Biology, biochemistry and biotechnology, combining modern laboratory training with field research.', 'Prof. Sara Lardjane'),
+ ('Humanities & Languages', 'Literature, linguistics, history and modern languages that build critical thinking and intercultural skills.', 'Prof. Ahmed Nacer'),
+ ('Mathematics & Physics', 'Pure and applied mathematics, statistics and physics, from theory to computational modelling.', 'Prof. Mourad Hamidi')
 ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO announcements (title, content, category, is_pinned, department_id, published_at)

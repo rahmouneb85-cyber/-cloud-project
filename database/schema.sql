@@ -1,4 +1,4 @@
--- Northbridge University - PostgreSQL schema.
+-- Campus University - PostgreSQL schema.
 -- Idempotent: safe to run several times (pgAdmin Query Tool, `flask init-db`, ...).
 
 CREATE TABLE IF NOT EXISTS departments (
