@@ -71,7 +71,6 @@ class Config:
     # Public information about the (fictional) university.
     UNIVERSITY = {
         "name": "Campus University",
-        "tagline": "Knowledge with purpose. Research with impact.",
         "founded": 1962,
         "stats": {"students": "18,400", "faculty": "1,250", "programmes": "96", "countries": "74"},
     }

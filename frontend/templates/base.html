@@ -50,7 +50,6 @@
     <div class="container footer-grid">
       <div>
         <div class="brand brand-footer">{% include 'partials/logo.html' %}<span class="brand-text"><strong>{{ university.name }}</strong></span></div>
-        <p class="muted-light">{{ university.tagline }}</p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -63,13 +62,13 @@
       <div>
         <h3>Contact</h3>
         <address>
-          12 Rue des Sciences<br>16000 Alger, Algeria<br>
-          contact@campus-university.example
+          Boulevard du Front de Mer<br>35000 Boumerdès, Algeria<br>
+          campusuniv@gmail.com
         </address>
       </div>
     </div>
     <div class="container footer-bottom">
-      <small>&copy; {{ now_year }} {{ university.name }}. A fictional university created for a Cloud Computing project.</small>
+      <small>&copy; {{ now_year }} {{ university.name }}</small>
     </div>
   </footer>
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>

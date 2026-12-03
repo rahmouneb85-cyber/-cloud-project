@@ -3,11 +3,11 @@
 -- Admin users are NOT seeded here (passwords must be hashed): use `flask create-admin`.
 
 INSERT INTO departments (name, description, head) VALUES
- ('Computer Science', 'Algorithms, software engineering, artificial intelligence, cybersecurity and cloud computing, taught in labs that mirror industry practice.', 'Prof. Bouchra Rahmoune'),
+ ('Computer Science', 'Algorithms, software engineering, artificial intelligence, cybersecurity and cloud computing, taught in labs that mirror industry practice.', 'Prof. Ahmed Nacer'),
  ('Electrical Engineering', 'Power systems, embedded electronics, telecommunications and control engineering with strong links to regional industry.', 'Prof. Anes Zeghlache'),
  ('Business & Economics', 'Finance, management, entrepreneurship and applied economics, with a focus on sustainable and data-driven decision making.', 'Prof. Feriel Akroum'),
  ('Life Sciences', 'Biology, biochemistry and biotechnology, combining modern laboratory training with field research.', 'Prof. Sara Lardjane'),
- ('Humanities & Languages', 'Literature, linguistics, history and modern languages that build critical thinking and intercultural skills.', 'Prof. Ahmed Nacer'),
+ ('Humanities & Languages', 'Literature, linguistics, history and modern languages that build critical thinking and intercultural skills.', 'Prof. Bouchra Rahmoune'),
  ('Mathematics & Physics', 'Pure and applied mathematics, statistics and physics, from theory to computational modelling.', 'Prof. Mourad Hamidi')
 ON CONFLICT (name) DO NOTHING;
 

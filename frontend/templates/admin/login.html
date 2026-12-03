@@ -5,7 +5,6 @@
   <form class="card form auth-card" method="post" action="{{ url_for('admin.login', next=request.args.get('next')) if request.args.get('next') else url_for('admin.login') }}" novalidate>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <h1>Administrator sign in</h1>
-    <p class="muted">Restricted area. Authorised staff only.</p>
     <div class="field"><label for="username">Username</label>
       <input id="username" name="username" type="text" value="{{ username }}" autocomplete="username" maxlength="50" required autofocus></div>
     <div class="field"><label for="password">Password</label>
